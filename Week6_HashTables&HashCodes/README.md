@@ -21,3 +21,5 @@
         n++; q++;
         return true;
     }
+
+#### If we repeatedly add and remove the same element, the deleted spots in the hash table will start to build up. Since addSlow(x) only inserts into a null spot, it has to go past all the previously deleted entries every time. Assuming the table is large enough that it does not need to resize, each insertion takes longer than the last. After n repetitions, the total time is 1 + 2 + 3 + ... + n, which is O(n²), even though we only performed 2n operations.
