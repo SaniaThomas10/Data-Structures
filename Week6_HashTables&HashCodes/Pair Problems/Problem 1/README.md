@@ -15,16 +15,16 @@ What is the complexity of each version of LinearHashTable? Justify your answer.
 
 ## Project Overview
 
-This Java program compares regular linear probing with a modified version called Robin Hood Hashing.
+This Java program compares regular linear probing with a modified version known as Robin Hood Hashing.
 
-The original version moves an incoming element to the next available cell when a collision occurs. The modified version compares the displacement of both elements and gives the occupied cell to the element with the larger displacement.
+The original version moves an incoming element to the next available cell when a collision occurs. The modified version compares the displacement of both elements and gives the cell to the element with the larger displacement.
 
 The purpose of this modification is to distribute displacement more evenly among the elements in the hash table.
 
 ## Project Structure
 
 ```text
-Robin Hood Hashing/
+Problem 1/
 ├── ods/
 │   ├── LinearHashTable.java
 │   ├── RobinHoodHashTable.java
@@ -37,7 +37,7 @@ Robin Hood Hashing/
 ## Project Files
 
 - `LinearHashTable.java` - Implements regular linear probing.
-- `RobinHoodHashTable.java` - Implements the modified displacement-based linear probing.
+- `RobinHoodHashTable.java` - Implements displacement-based linear probing.
 - `Factory.java` - Handles generic array creation.
 - `USet.java` - Defines the unordered set interface.
 - `Main.java` - Measures and compares the performance of both hash tables.
@@ -52,10 +52,10 @@ Index:  0  1  2   3    4    5    6
 Array: [1, 2, 3, nil, nil, nil, nil]
 ```
 
-The hash values are:
+### Hash Values
 
 | Element | Hash Value |
-| --- | --- |
+| --- | ---: |
 | 1 | 0 |
 | 2 | 0 |
 | 3 | 2 |
@@ -88,22 +88,20 @@ Element 3 moves to index 3. Since index 3 is empty, element 3 is inserted there.
 ### Final Modified Hash Table
 
 ```text
-Index:  0  1  2  3   4    5    6
-Array: [1, 2, 4, 3, nil, nil, nil]
+[1, 2, 4, 3, nil, nil, nil]
 ```
 
 ### Final Regular Linear Hash Table
 
 ```text
-Index:  0  1  2  3   4    5    6
-Array: [1, 2, 3, 4, nil, nil, nil]
+[1, 2, 3, 4, nil, nil, nil]
 ```
 
 The modified version gives elements with larger displacements priority over elements that are closer to their original hash values.
 
 ## How to Run
 
-Open PowerShell in the Robin Hood Hashing folder.
+Open PowerShell in the project folder.
 
 ### Step 1: Compile the Java Files
 
@@ -119,7 +117,7 @@ java Main
 
 ## Performance Testing
 
-Both hash tables are tested using the following input sizes:
+Both hash tables were tested using the following input sizes:
 
 - N = 10,000
 - N = 20,000
@@ -130,7 +128,7 @@ For each input size, the program adds the integers from 0 to N - 1 and then remo
 
 The program uses System.nanoTime() to measure insertion time, removal time, and total execution time.
 
-It also performs a JVM warm-up before collecting the timing results.
+A JVM warm-up is performed before collecting the timing results.
 
 ## Timing Results
 
@@ -140,19 +138,42 @@ All execution times are measured in milliseconds.
 
 | N | Add Time (ms) | Remove Time (ms) | Total Time (ms) |
 | ---: | ---: | ---: | ---: |
-| 10,000 | TBD | TBD | TBD |
-| 20,000 | TBD | TBD | TBD |
-| 40,000 | TBD | TBD | TBD |
-| 80,000 | TBD | TBD | TBD |
+| 10,000 | 6.904 | 2.770 | 9.674 |
+| 20,000 | 3.870 | 3.222 | 7.091 |
+| 40,000 | 2.877 | 2.291 | 5.168 |
+| 80,000 | 8.473 | 7.018 | 15.491 |
 
 ### Modified RobinHoodHashTable
 
 | N | Add Time (ms) | Remove Time (ms) | Total Time (ms) |
 | ---: | ---: | ---: | ---: |
-| 10,000 | TBD | TBD | TBD |
-| 20,000 | TBD | TBD | TBD |
-| 40,000 | TBD | TBD | TBD |
-| 80,000 | TBD | TBD | TBD |
+| 10,000 | 6.483 | 4.629 | 11.113 |
+| 20,000 | 9.358 | 3.899 | 13.257 |
+| 40,000 | 4.037 | 3.296 | 7.334 |
+| 80,000 | 9.627 | 21.973 | 31.600 |
+
+### Total Time Comparison
+
+| N | Original (ms) | Modified (ms) | Faster Version |
+| ---: | ---: | ---: | --- |
+| 10,000 | 9.674 | 11.113 | Original |
+| 20,000 | 7.091 | 13.257 | Original |
+| 40,000 | 5.168 | 7.334 | Original |
+| 80,000 | 15.491 | 31.600 | Original |
+
+Both hash tables returned a final size of zero for every test, confirming that all inserted elements were successfully removed.
+
+## Performance Analysis
+
+Based on my timing results, the original LinearHashTable had a faster total execution time for all four input sizes.
+
+When adding and removing 80,000 elements, the original version took 15.491 milliseconds, while the modified version took 31.600 milliseconds. The modified version took approximately twice as long as the original version.
+
+One possible reason for this difference is that Robin Hood Hashing performs additional calculations to determine the displacement of each element. It also performs swaps when the incoming element has a larger displacement than the element already occupying the cell.
+
+The execution times did not consistently increase as the input size doubled. This could be caused by JVM optimization, garbage collection, resizing, or other processes running on the computer.
+
+Although the modified version distributes displacement more evenly, my results show that it does not necessarily improve overall execution time for this particular test.
 
 ## Time Complexity
 
@@ -171,11 +192,13 @@ All execution times are measured in milliseconds.
 
 Both the original LinearHashTable and the modified version have an expected time complexity of O(N) when adding N elements and then removing them all. This is because each insertion and removal takes expected constant amortized time, assuming a good distribution of hash values.
 
-The main difference between the two versions is how they handle collisions. The original version moves the incoming element to the next available cell, while the modified version compares the displacement of both elements. The element with the larger displacement gets the cell, and the other element continues probing.
+The main difference between the two versions is how they handle collisions. The original version moves the incoming element to the next available cell, while the modified version compares the displacement of both elements and gives the cell to the element with the larger displacement.
 
-Although the modified version helps distribute displacement more evenly, it also performs additional comparisons, hash calculations, and swaps. Because of this, it is not necessarily faster than the original version.
+Based on my results, the original version performed faster overall. However, this does not mean that the two versions have different time complexities. The modified version performs additional calculations and swaps, which can increase its execution time without changing its overall expected time complexity.
 
-Both versions can still have a worst-case time complexity of O(N²) if many collisions occur and each operation has to search through a large portion of the hash table.
+Both versions can also have a worst-case time complexity of O(N²) if many collisions occur and each operation has to search through a large portion of the hash table.
+
+The timing results alone do not prove linear complexity because the execution times fluctuate. However, the expected O(N) complexity can be justified by analyzing the operations performed by both implementations.
 
 ## Data Structures and Concepts Used
 
@@ -200,16 +223,17 @@ Both versions can still have a worst-case time complexity of O(N²) if many coll
 - The modified version extends LinearHashTable.
 - Displacement calculations account for wrapping around the array.
 - Both versions reuse deleted entries.
-- The hash table is resized to maintain efficient operations.
-- The final size of both hash tables should be zero.
-- The original textbook implementation was simplified by generating the tabulation hashing constants rather than hard-coding them.
+- Both versions dynamically resize their arrays.
+- Both versions successfully removed all inserted elements.
+- The textbook implementation was simplified by generating the tabulation hashing constants rather than hard-coding them.
 - The modified version retains the original search and removal methods.
-- Actual execution times may vary depending on JVM warm-up and system performance.
+- Execution times may vary depending on JVM optimization and system performance.
 
 ## Course Information
 
 - **Course:** Data Structures
 - **Week:** Week 6
+- **Assignment:** Pair Problems - Problem 1
 - **Topic:** Hash Tables and Hash Codes
 - **Programming Language:** Java
 - **Textbook:** Open Data Structures (Java)
